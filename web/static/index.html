@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自动回复面板</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260627-right-delivery">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand">
+        <h1>自动回复面板</h1>
+        <p>会话监控、手动接管和自动发货配置</p>
+      </div>
+      <div class="topbar-status" aria-label="运行状态">
+        <div id="stateBadge" class="status-badge neutral">运行状态</div>
+        <div id="connectionBadge" class="status-badge neutral">平台连接</div>
+        <div id="autoReplyBadge" class="status-badge neutral">自动回复</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="startButton" type="button">启动</button>
+      <button id="stopButton" class="secondary" type="button">停止</button>
+      <button id="toggleReplyButton" class="secondary" type="button">关闭自动回复</button>
+    </div>
+  </header>
+
+  <main class="app-shell layout">
+    <section class="panel conversations">
+      <div class="panel-header">
+        <div>
+          <h2>会话</h2>
+          <p>按最新消息排序</p>
+        </div>
+        <div class="panel-actions">
+          <button id="refreshButton" class="ghost" type="button">刷新</button>
+        </div>
+      </div>
+      <div id="conversationList" class="list"></div>
+    </section>
+
+    <section class="panel chat">
+      <div class="panel-header">
+        <div>
+          <h2 id="chatTitle">消息</h2>
+          <p>Enter 发送，Shift+Enter 换行</p>
+        </div>
+        <div class="panel-actions">
+          <button id="deleteConversationButton" class="danger" type="button">删除会话</button>
+        </div>
+      </div>
+      <div id="messageList" class="messages"></div>
+      <form id="replyForm" class="reply-form reply-bar">
+        <textarea id="replyText" rows="3" placeholder="输入手动回复"></textarea>
+        <button type="submit">发送</button>
+      </form>
+    </section>
+
+    <section class="panel settings">
+      <div class="panel-header">
+        <div>
+          <h2>设置</h2>
+          <p>保存后立即生效</p>
+        </div>
+      </div>
+      <form id="settingsForm" class="settings-form">
+        <div class="settings-section">
+          <h3>卡密</h3>
+          <label>
+            卡密 API
+            <input id="cardApiUrl" name="cardApiUrl" type="url">
+          </label>
+          <label>
+            卡密 Token
+            <input id="cardApiToken" name="cardApiToken" type="password" placeholder="留空则不修改">
+          </label>
+          <div class="grid">
+            <label>
+              最大使用次数
+              <input id="cardApiMaxUses" name="cardApiMaxUses" type="number" min="1">
+            </label>
+            <label>
+              有效天数
+              <input id="cardApiDurationDays" name="cardApiDurationDays" type="number" min="1">
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>回复</h3>
+          <label>
+            欢迎语
+            <textarea id="welcomeText" name="welcomeText" rows="4"></textarea>
+          </label>
+          <label>
+            回复规则
+            <textarea id="replyRulesText" name="replyRulesText" rows="7"></textarea>
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h3>开关</h3>
+          <div class="checks">
+            <label><input id="autoReplyEnabled" name="autoReplyEnabled" type="checkbox"> 自动回复</label>
+            <label><input id="deliveryEnabled" name="deliveryEnabled" type="checkbox"> 自动发货</label>
+            <label><input id="simulateHumanTyping" name="simulateHumanTyping" type="checkbox"> 模拟输入</label>
+          </div>
+        </div>
+
+        <button type="submit">保存设置</button>
+      </form>
+
+      <section class="settings-section delivery-workspace" aria-label="发货失败订单">
+        <div class="delivery-header">
+          <div>
+            <h3>发货失败</h3>
+            <p>仅后台可见，按最新失败订单排序</p>
+          </div>
+        </div>
+        <div id="failedOrderList" class="failed-order-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js?v=20260627-right-delivery"></script>
+</body>
+</html>

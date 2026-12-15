@@ -1,0 +1,15 @@
+.git
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.DS_Store
+.vscode/
+.idea/
+*.log
+data/
+build/
+dist/
+.venv/
+venv/
